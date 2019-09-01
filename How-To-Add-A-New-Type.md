@@ -4,9 +4,10 @@ This tutorial will go over how to add a new type. As an example, we'll be adding
 ## Contents
 
 1. [Define A Type Constant](#1-define-a-type-constant)
-2. [Give That Constant A Name](#2-give-that-constant-a-name
+2. [Give That Constant A Name](#2-give-that-constant-a-name)
 3. [List The Type Matchups](#3-list-the-type-matchups)
 4. [Update Pokemon Types](#4-update-pokemon-types)
+5. [Update Move Type](#5-update-move-type)
 
 ## 1. Define A Type Constant
 
