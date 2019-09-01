@@ -8,4 +8,4 @@ This tutorial will go over how to add a new type. As an example, we'll be adding
 
 ## 1. Define a type constant
 
-Edit [constants/type_constants.asm](constants/type_constants.asm):
+Edit [constants/type_constants.asm](..blob/master/constants/type_constants.asm):
