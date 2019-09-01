@@ -13,4 +13,4 @@ Tutorials may use diff syntax to show edits:
 
 ## How To Add...
 
-- [A New Type](#add-a-new-type)
+- [A New Type](https://github.com/pret/pokeyellow/wiki/How-To-Add-A-New-Type)
