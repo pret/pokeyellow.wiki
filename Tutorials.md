@@ -8,4 +8,9 @@ Tutorials may use diff syntax to show edits:
 
 ## Contents
 
-- [How To Add A New...](#how-to-add-a-new)
+- [How To Add...](#how-to-add...)
+
+
+## How To Add...
+
+- [A New Type](#add-a-new-type)
