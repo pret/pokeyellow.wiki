@@ -1,4 +1,4 @@
-Tutorials may use diff syntax to show edits:
+Tutorials May Use Different Syntax To Show What To Edit:
 
 ```diff
     this is some code
