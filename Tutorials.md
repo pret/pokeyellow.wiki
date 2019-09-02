@@ -16,6 +16,6 @@ Tutorials May Use Different Syntax To Show What To Edit:
 
 - [A New Type](https://github.com/pret/pokeyellow/wiki/How-To-Add-A-New-Type)
 
-## Hot To Change...
+## How To Change...
 
 - [Trade Evolutions to Level Evolutions](https://github.com/pret/pokeyellow/wiki/Trade-Evolutions-to-Level-Evolutions)
