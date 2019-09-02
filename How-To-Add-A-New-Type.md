@@ -74,7 +74,7 @@ Format Order:
 +	db DARK
 ```
 
-## 5. Update Move Type
+## 5. Update Move Types
 
 - [data/moves.asm](../blob/master/data/moves.asm)
 
