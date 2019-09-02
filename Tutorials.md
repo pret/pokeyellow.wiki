@@ -8,7 +8,7 @@ Tutorials May Use Different Syntax To Show What To Edit:
 
 ## Contents
 
-- [How To Add...](#how-to-add...)
+- [How To Add...](#how-to-add)
 
 
 ## How To Add...
