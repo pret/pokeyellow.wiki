@@ -6,10 +6,14 @@ Tutorials May Use Different Syntax To Show What To Edit:
 +   Green - Add This Line
 ```
 
+There isn't much in here right now, so any help is appreciated, whether a revision or a completely new tutorial.
+
 ## Contents
 
 - [How To Add...](#how-to-add)
 - [How To Change...](#how-to-change)
+- [Aesthetic Changes](#aesthetic-changes)
+- [To Do](#to-do)
 
 
 ## How To Add...
@@ -19,3 +23,31 @@ Tutorials May Use Different Syntax To Show What To Edit:
 ## How To Change...
 
 - [Trade Evolutions to Level Evolutions](https://github.com/pret/pokeyellow/wiki/Trade-Evolutions-to-Level-Evolutions)
+
+## Aesthetic Changes
+
+## To Do
+
+- Code Cleanup
+- Code Documentation
+- Running Shoes
+- New Tileset
+- New Map
+- New Pokemon
+- New Forms??
+- New Trainer Class
+- Move
+- Move Effect
+- Party Icon For Every Pokemon
+- Instant Text Scroll
+- Female Player
+- Better Low Health Sound
+- No Artificial Save Delay
+- Survive Poisoning with 1 HP
+- Infinite TMs
+- Automatic Use HM Prompt
+- Show Move Name When Receiving TM/HM
+- Automatic Repel
+- Gain EXP From Catching Pokemon
+- Move Tutor/Deleter/Relearner
+- Inverse Mode Prompt When Starting New Game
