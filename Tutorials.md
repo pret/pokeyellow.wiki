@@ -31,6 +31,8 @@ There isn't much in here right now, so any help is appreciated, whether a revisi
 - Code Cleanup
 - Code Documentation
 - Running Shoes
+- Faster Surfing
+- Faster Biking
 - New Tileset
 - New Map
 - New Pokemon
@@ -51,4 +53,6 @@ There isn't much in here right now, so any help is appreciated, whether a revisi
 - Gain EXP From Catching Pokemon
 - Move Tutor/Deleter/Relearner
 - Inverse Mode Prompt When Starting New Game
+- No "Gen I Missing"
+- Gen VI EXP Share (+Option To Have It From Start)
 - Porting Engines From pokecrystal
