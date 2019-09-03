@@ -51,3 +51,4 @@ There isn't much in here right now, so any help is appreciated, whether a revisi
 - Gain EXP From Catching Pokemon
 - Move Tutor/Deleter/Relearner
 - Inverse Mode Prompt When Starting New Game
+- Porting Engines From pokecrystal
