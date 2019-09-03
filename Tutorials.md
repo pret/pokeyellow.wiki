@@ -38,8 +38,8 @@ There isn't much in here right now, so any help is appreciated, whether a revisi
 - New Pokemon
 - New Forms??
 - New Trainer Class
-- Move
-- Move Effect
+- New Move
+- New Move Effect
 - Party Icon For Every Pokemon
 - Instant Text Scroll
 - Female Player
@@ -55,4 +55,5 @@ There isn't much in here right now, so any help is appreciated, whether a revisi
 - Inverse Mode Prompt When Starting New Game
 - No "Gen I Missing"
 - Gen VI EXP Share (+Option To Have It From Start)
+- Mega Evolution??
 - Porting Engines From pokecrystal
