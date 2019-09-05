@@ -28,6 +28,8 @@ There isn't much in here right now, so any help is appreciated, whether a revisi
 
 ## To Do
 
+Feel free to contribute any of these!
+
 - Code Cleanup
 - Code Documentation
 - Running Shoes
