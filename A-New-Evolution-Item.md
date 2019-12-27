@@ -103,4 +103,4 @@ Edit [engine/menu/start_sub_menus.asm](../blob/master/engine/menu/start_sub_menu
 	      db $ff
 ```
 
-And that's it! You've added a new normal ITEM into the game.
+And that's it! You've added a new evolution ITEM into the game.
