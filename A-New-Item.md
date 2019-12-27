@@ -17,7 +17,7 @@ const_value = 1
        const ULTRA_BALL    ; $02
        ...
        const FLOOR_B4F     ; $61
-+      const PEARL         ; $62
++     const PEARL         ; $62
 
 **2. Give The ITEM a Name**
 
@@ -28,7 +28,7 @@ Edit text/item_names.asm
        db "ULTRA BALL@"
        ...
        db "B4F@"
-+      db "PEARL@"
++     db "PEARL@"
 
 **3. Give the ITEM a Price**
 
@@ -39,6 +39,6 @@ Edit data/item_prices.asm
        money 1200  ; ULTRA_BALL
        ...
        money 0     ; FLOOR_B4F
-+      money 1400  ; PEARL
++     money 1400  ; PEARL
 
 And that's it! You've added a new normal ITEM into the game.
