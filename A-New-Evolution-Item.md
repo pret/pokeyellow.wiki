@@ -55,6 +55,8 @@ Edit [data/item_prices.asm](../blob/master/data/item_prices.asm):
 
 ## 4. Give the ITEM a effect
 
+Edit [engine/item/items.asm](../blob/master/engine/item/items.asm):
+
 ```diff
        UseItem_:
 	       ld a, 1
@@ -68,5 +70,23 @@ Edit [data/item_prices.asm](../blob/master/data/item_prices.asm):
                dw dw UnusableItem   ; PEARL
 ```
 
+## 5. Lets give the ITEM the effect to use in Menu
+
+Edit [engine/menu/start_sub_menus.asm](../blob/master/engine/menu/start_sub_menus.asm):
+
+```diff
+       StartMenu_Pokedex:
+	       predef ShowPokedexMenu
+	       call LoadScreenTilesFromBuffer2 ; restore saved screen
+               ...
+       ; items which bring up the party menu when used
+              UsableItems_PartyMenu:
+	      db MOON_STONE
+	      db ANTIDOTE
+              ...
+              db MAX_ELIXER
++             db FLOOR_B2F
++             db FLOOR_B2F
+	      db $ff
 
 And that's it! You've added a new normal ITEM into the game.
