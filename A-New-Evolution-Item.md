@@ -65,7 +65,7 @@ Edit [engine/item/items.asm](../blob/master/engine/item/items.asm):
 	       dw ItemUseBall       ; ULTRA_BALL
                ...
                dw ItemUsePPRestore  ; MAX_ELIXER
-               dw ItemUseEvoStone   ; METAL_COAT
++              dw ItemUseEvoStone   ; METAL_COAT
 ```
 
 ## 5. Lets give the ITEM the effect to use in Menu
