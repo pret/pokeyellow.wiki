@@ -65,6 +65,20 @@ Edit [engine/item/items.asm](../blob/master/engine/item/items.asm):
 	       dw ItemUseBall       ; ULTRA_BALL
                ...
                dw ItemUsePPRestore  ; MAX_ELIXER
++              dw UnusableItem      ; FLOOR_B2F
++              dw UnusableItem      ; FLOOR_B1F
++              dw UnusableItem      ; FLOOR_1F
++              dw UnusableItem      ; FLOOR_2F
++              dw UnusableItem      ; FLOOR_3F
++              dw UnusableItem      ; FLOOR_4F
++              dw UnusableItem      ; FLOOR_5F
++              dw UnusableItem      ; FLOOR_6F
++              dw UnusableItem      ; FLOOR_7F
++              dw UnusableItem      ; FLOOR_8F
++              dw UnusableItem      ; FLOOR_9F
++              dw UnusableItem      ; FLOOR_10F
++              dw UnusableItem      ; FLOOR_11F
++              dw UnusableItem      ; FLOOR_B4F
 +              dw UnusableItem      ; PEARL
 ```
 
