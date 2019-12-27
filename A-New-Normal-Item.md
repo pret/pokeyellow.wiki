@@ -8,6 +8,7 @@ This tutorial will go over how to add a new normal item. As an example, we'll be
 1. [Define a ITEM Constant](#1-define-a-item-constant)
 2. [Give The ITEM a Name](#2-give-the-item-a-name)
 3. [Give the ITEM a Price](#3-give-the-item-a-price)
+4. [Give the ITEM a effect](#4-give-the-item-a-effect)
 
 ## 1. Define a ITEM Constant
 
@@ -49,6 +50,21 @@ Edit [data/item_prices.asm](../blob/master/data/item_prices.asm):
        money 0     ; FLOOR_B4F
        ...
 +      money 1400  ; PEARL
+```
+
+## 4. Give the ITEM a effect
+
+```diff
+       UseItem_:
+	       ld a, 1
+	       ld [wActionResultOrTookBattleTurn], a ; initialise to success value
+               ...
+       ItemUsePtrTable:
+	       dw ItemUseBall       ; MASTER_BALL
+	       dw ItemUseBall       ; ULTRA_BALL
+               ...
+               dw ItemUsePPRestore  ; MAX_ELIXER
+               dw dw UnusableItem   ; PEARL
 ```
 
 And that's it! You've added a new normal ITEM into the game.
