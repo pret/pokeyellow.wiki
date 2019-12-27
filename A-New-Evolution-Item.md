@@ -86,7 +86,20 @@ Edit [engine/menu/start_sub_menus.asm](../blob/master/engine/menu/start_sub_menu
               ...
               db MAX_ELIXER
 +             db FLOOR_B2F
-+             db FLOOR_B2F
++             db FLOOR_B1F
++             db FLOOR_1F
++             db FLOOR_2F
++             db FLOOR_3F
++             db FLOOR_4F
++             db FLOOR_5F
++             db FLOOR_6F
++             db FLOOR_7F
++             db FLOOR_8F
++             db FLOOR_9F
++             db FLOOR_10F
++             db FLOOR_11F
++             db METAL_COAT
 	      db $ff
+```
 
 And that's it! You've added a new normal ITEM into the game.
