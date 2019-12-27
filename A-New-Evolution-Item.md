@@ -61,11 +61,11 @@ Edit [engine/item/items.asm](../blob/master/engine/item/items.asm):
 	       ld [wActionResultOrTookBattleTurn], a ; initialise to success value
                ...
        ItemUsePtrTable:
-	       dw ItemUseBall        ; MASTER_BALL
-	       dw ItemUseBall        ; ULTRA_BALL
+	       dw ItemUseBall       ; MASTER_BALL
+	       dw ItemUseBall       ; ULTRA_BALL
                ...
-               dw ItemUsePPRestore   ; MAX_ELIXER
-               dw dw ItemUseEvoStone ; METAL_COAT
+               dw ItemUsePPRestore  ; MAX_ELIXER
+               dw ItemUseEvoStone   ; METAL_COAT
 ```
 
 ## 5. Lets give the ITEM the effect to use in Menu
