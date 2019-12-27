@@ -19,7 +19,7 @@ There isn't much in here right now, so any help is appreciated, whether a revisi
 ## How To Add...
 
 - [A New Type](https://github.com/pret/pokeyellow/wiki/How-To-Add-A-New-Type)
-- [A New Normal Item](https://github.com/pret/pokeyellow/wiki/A-New--Normal-Item)
+- [A New Normal Item](https://github.com/pret/pokeyellow/wiki/A-New-Normal-Item)
 
 ## How To Change...
 
