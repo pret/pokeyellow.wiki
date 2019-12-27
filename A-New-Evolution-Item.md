@@ -65,6 +65,20 @@ Edit [engine/item/items.asm](../blob/master/engine/item/items.asm):
 	       dw ItemUseBall       ; ULTRA_BALL
                ...
                dw ItemUsePPRestore  ; MAX_ELIXER
++              dw UnusableItem      ; FLOOR_B2F
++              dw UnusableItem      ; FLOOR_B1F
++              dw UnusableItem      ; FLOOR_1F
++              dw UnusableItem      ; FLOOR_2F
++              dw UnusableItem      ; FLOOR_3F
++              dw UnusableItem      ; FLOOR_4F
++              dw UnusableItem      ; FLOOR_5F
++              dw UnusableItem      ; FLOOR_6F
++              dw UnusableItem      ; FLOOR_7F
++              dw UnusableItem      ; FLOOR_8F
++              dw UnusableItem      ; FLOOR_9F
++              dw UnusableItem      ; FLOOR_10F
++              dw UnusableItem      ; FLOOR_11F
++              dw UnusableItem      ; FLOOR_B4F
 +              dw ItemUseEvoStone   ; METAL_COAT
 ```
 
@@ -83,20 +97,6 @@ Edit [engine/menu/start_sub_menus.asm](../blob/master/engine/menu/start_sub_menu
 	      db ANTIDOTE
               ...
               db MAX_ELIXER
-+             db FLOOR_B2F
-+             db FLOOR_B1F
-+             db FLOOR_1F
-+             db FLOOR_2F
-+             db FLOOR_3F
-+             db FLOOR_4F
-+             db FLOOR_5F
-+             db FLOOR_6F
-+             db FLOOR_7F
-+             db FLOOR_8F
-+             db FLOOR_9F
-+             db FLOOR_10F
-+             db FLOOR_11F
-+             db FLOOR_B4F
 +             db METAL_COAT
 	      db $ff
 ```
