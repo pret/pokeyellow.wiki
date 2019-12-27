@@ -1,7 +1,7 @@
 How To Add A Pokemon
 
 
-This tutorial will go over how to add a new pokemon. As an example, we'll be adding the steelix.
+This tutorial will go over how to add a new pokemon. As an example, we'll be adding the tangrowth.
 
 ## Contents
 
@@ -10,6 +10,7 @@ This tutorial will go over how to add a new pokemon. As an example, we'll be add
 3. [Give the POKEDEX a Constant](#3-give-the-pokedex-a-constant)
 4. [Give a POKEDEX Entry](#4-give-a-pokedex-entry)
 5. [Add the POKEDEX Order](#5-add-the-pokedex-order)
+6. [Create the new File in Base stats](#6-create-the-new-file-in-base-stats)
 
 ## 1. Define a POKEMON Constant
 
@@ -23,7 +24,7 @@ Edit [constants/pokemon_constants.asm](../blob/master/constants/pokemon_constant
         ...
         const TANGELA      ; $1E
 -       const MISSINGNO_1F ; $1F
-+       const STELLIX      ; $1F
++       const TANGROWTH    ; $1F
 ```
 ## 2. Give The POKEMON a Name
 
@@ -36,7 +37,7 @@ Edit [text/monster_names.asm](../blob/master/text/monster_names.asm):
        ...
        db "TANGELA@@@"
 -      db "MISSINGNO."
-+      db "STEELIX@@@"
++      db "TANGROWTH@"
 ```
 
 ## 3. Give the POKEDEX a Constant
@@ -50,7 +51,7 @@ Edit [constant/pokedex_constants.asm](../blob/master/constants/pokedex_constants
        const DEX_IVYSAUR    ; 2
        ...
        const DEX_MEW        ; 151
-+      const DEX_STEELIX    ; 152
++      const DEX_TANGROWTH  ; 152
 
 - NUM_POKEMON    EQU 151
 + NUM_POKEMON    EQU 152
@@ -68,7 +69,7 @@ Edit [data/pokedex_entries.asm](../blob/master/data/pokedex_entries.asm):
              ...
 	     dw TangelaDexEntry
 -	     dw MissingNoDexEntry
-+            dw SteelixDexEntry
++            dw TangrowthDexEntry
              ...
       ; string: species name
       ; height in feet, inches
@@ -89,11 +90,11 @@ Edit [data/pokedex_entries.asm](../blob/master/data/pokedex_entries.asm):
 	db "@"
  ...
 
-+ SteelixDexEntry:
-	db "Iron Snake@"
-	db 30,2
-	dw 8818
-	TX_FAR _SteelixDexEntry
++ TangrowthDexEntry:
+	db "Vine@"
+	db 6,7
+	dw 2835
+	TX_FAR _TangrowthDexEntry
 	db "@"
 ```
 
@@ -108,7 +109,11 @@ Edit [data/pokedex_order.asm](../blob/master/data/pokedex_order.asm):
               ...
               db DEX_TANGELA
 -	      db 0 ; MISSINGNO.
-+             db DEX_STEELIX
++             db DEX_TANGROWTH
 ```
 
-And that's it! You've added a new evolution ITEM into the game.
+## 6. Create the new File in Base stats
+
++ [data/baseStats/tangrowth.asm](../blob/master/data/baseStats/tangrowth.asm):
+
+And that's it! You've added a new Pokemon ITEM into the game.
