@@ -48,7 +48,6 @@ Edit [data/item_prices.asm](../blob/master/data/item_prices.asm):
        money 1200  ; ULTRA_BALL
        ...
        money 0     ; FLOOR_B4F
-       ...
 +      money 1400  ; PEARL
 ```
 
