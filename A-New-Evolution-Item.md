@@ -35,7 +35,6 @@ Edit [text/item_names.asm](../blob/master/text/item_names.asm):
        db "ULTRA BALL@"
        ...
        db "B4F@"
-       ...
 +      db "METAL COAT@"
 ```
 
@@ -49,7 +48,6 @@ Edit [data/item_prices.asm](../blob/master/data/item_prices.asm):
        money 1200  ; ULTRA_BALL
        ...
        money 0     ; FLOOR_B4F
-       ...
 +      money 2100  ; METAL_COAT
 ```
 
