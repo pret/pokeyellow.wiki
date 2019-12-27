@@ -6,7 +6,7 @@ This tutorial will go over how to add a new normal item. As an example, we'll be
 ## Contents
 
 1. [Define a ITEM Constant](#1-define-a-item-constant)
-2. [Give The ITEM a Name](#2-give-the-item-a-name)
+2. [Give the ITEM a Name](#2-give-the-item-a-name)
 3. [Give the ITEM a Price](#3-give-the-item-a-price)
 4. [Give the ITEM a effect](#4-give-the-item-a-effect)
 
@@ -24,7 +24,7 @@ Edit [constants/item_constants.asm](../blob/master/constants/item_constants.asm)
         const FLOOR_B4F     ; $61
 +       const PEARL         ; $62
 ```
-## 2. Give The ITEM a Name
+## 2. Give the ITEM a Name
 
 Edit [text/item_names.asm](../blob/master/text/item_names.asm):
 
