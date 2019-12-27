@@ -54,6 +54,8 @@ Edit [data/item_prices.asm](../blob/master/data/item_prices.asm):
 
 ## 4. Give the ITEM a effect
 
+Edit [engine/item/items.asm](../blob/master/engine/item/items.asm):
+
 ```diff
        UseItem_:
 	       ld a, 1
