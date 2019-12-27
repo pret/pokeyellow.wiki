@@ -9,7 +9,7 @@ This tutorial will go over how to add a new pokemon. As an example, we'll be add
 2. [Give the POKEMON a Name](#2-give-the-pokemon-a-name)
 3. [Give the POKEDEX a Constant](#3-give-the-pokedex-a-constant)
 4. [Give a POKEDEX Entry](#4-give-a-pokedex-entry)
-5. [Lets give the ITEM the effect to use in Menu](#5-lets-give-the-item-the-effect-to-use-in-menu)
+5. [Add the POKEDEX Order](#5-add-the-pokedex-order)
 
 ## 1. Define a POKEMON Constant
 
@@ -89,46 +89,26 @@ Edit [data/pokedex_entries.asm](../blob/master/data/pokedex_entries.asm):
 	db "@"
  ...
 
- SteelixDexEntry:
-	db "SEED@"
-	db 3,3
-	dw 290
-	TX_FAR _IvysaurDexEntry
++ SteelixDexEntry:
+	db "Iron Snake@"
+	db 30,2
+	dw 8818
+	TX_FAR _SteelixDexEntry
 	db "@"
-+
 ```
 
-## 5. Lets give the ITEM the effect to use in Menu
+## 5. Add the POKEDEX Order
 
-Edit [engine/menu/start_sub_menus.asm](../blob/master/engine/menu/start_sub_menus.asm):
+Edit [data/pokedex_order.asm](../blob/master/data/pokedex_order.asm):
 
 ```diff
-       StartMenu_Pokedex:
-	       predef ShowPokedexMenu
-	       call LoadScreenTilesFromBuffer2 ; restore saved screen
-               ...
-       ; items which bring up the party menu when used
-              UsableItems_PartyMenu:
-	      db MOON_STONE
-	      db ANTIDOTE
+       PokedexOrder:
+	      db DEX_RHYDON
+	      db DEX_KANGASKHAN
               ...
-              db MAX_ELIXER
-+             db FLOOR_B2F
-+             db FLOOR_B1F
-+             db FLOOR_1F
-+             db FLOOR_2F
-+             db FLOOR_3F
-+             db FLOOR_4F
-+             db FLOOR_5F
-+             db FLOOR_6F
-+             db FLOOR_7F
-+             db FLOOR_8F
-+             db FLOOR_9F
-+             db FLOOR_10F
-+             db FLOOR_11F
-+             db FLOOR_B4F
-+             db METAL_COAT
-	      db $ff
+              db DEX_TANGELA
+-	      db 0 ; MISSINGNO.
++             db DEX_STEELIX
 ```
 
 And that's it! You've added a new evolution ITEM into the game.
