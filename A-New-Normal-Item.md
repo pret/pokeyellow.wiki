@@ -21,7 +21,7 @@ Edit [constants/item_constants.asm](../blob/master/constants/item_constants.asm)
 	const GREAT_BALL    ; $03
         ...
         const FLOOR_B4F     ; $61
-+       const PEARL         ; 62
++       const PEARL         ; $62
 ```
 ## 2. Give The ITEM a Name
 
