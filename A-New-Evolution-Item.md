@@ -98,6 +98,7 @@ Edit [engine/menu/start_sub_menus.asm](../blob/master/engine/menu/start_sub_menu
 +             db FLOOR_9F
 +             db FLOOR_10F
 +             db FLOOR_11F
++             db FLOOR_B4F
 +             db METAL_COAT
 	      db $ff
 ```
