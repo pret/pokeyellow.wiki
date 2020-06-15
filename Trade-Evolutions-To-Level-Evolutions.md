@@ -39,7 +39,7 @@ Mon093_EvosMoves:
 ;HAUNTER
 ;Evolutions
 -	db EV_TRADE,1,GENGAR
-+	db EV_TRADE,36,GENGAR
++	db EV_LEVEL,36,GENGAR
 ```
 
 Done!
