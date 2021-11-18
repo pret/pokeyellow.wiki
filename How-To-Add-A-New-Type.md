@@ -24,7 +24,7 @@ Edit [constants/type_constants.asm](../blob/master/constants/type_constants.asm)
 
 ## 2. Give That Constant A Name
 
-Edit [text/type_names.asm](../blob/master/text/type_names.asm)
+Edit [data/types/names.asm](../blob/master/data/types/names.asm)
 
 ```diff
      TypeNames:
@@ -42,29 +42,27 @@ Edit [text/type_names.asm](../blob/master/text/type_names.asm)
 
 ## 3. List The Type Matchups
 
-Edit [data/type_effects.asm](../blob/master/data/type_effects.asm)
+Edit [data/types/type_matchups.asm](../blob/master/data/types/type_matchups.asm)
 
 Format Order: 
-     Attacking Type,Defending Type,Type Effectiveness (x2 = 20, x0.5 = 05, x0 = 00)
+     Attacking Type, Defending Type, Type Effectiveness
 
 ```diff
 	...
-	db DRAGON,DRAGON,20
-+	db DARK,GHOST,20
-+	db DARK,PSYCHIC,20
-+	db DARK,FIGHTING,05
-+	db DARK,DARK,05
-+	db DARK,FAIRY,05
-+	db FIGHTING,DARK,20
-+	db BUG,DARK,20
-+	db GHOST,DARK,05
-+	db PSYCHIC,DARK,00
-+	db FAIRY,DARK,20
+	db DRAGON,       DRAGON,       SUPER_EFFECTIVE
++       db DARK,         PSYCHIC_TYPE, SUPER_EFFECTIVE
++       db DARK,         GHOST,        SUPER_EFFECTIVE
++       db DARK,         DARK,         NOT_VERY_EFFECTIVE
++       db DARK,         FIGHTING,     NOT_VERY_EFFECTIVE
++       db FIGHTING,     DARK,         SUPER_EFFECTIVE
++       db BUG,          DARK,         SUPER_EFFECTIVE
++       db GHOST,        DARK,         NOT_VERY_EFFECTIVE
++       db PSYCHIC_TYPE, DARK,         NO_EFFECT
 ```
 
 ## 4. Update Pokemon Type
 
-- [data/baseStats/gyarados.asm](../blob/master/data/baseStats/gyarados.asm)
+Edit [data/pokemon/baseStats/gyarados.asm](../blob/master/data/pokemon/baseStats/gyarados.asm)
 
 ```diff
 	db DEX_GYARADOS
@@ -76,7 +74,7 @@ Format Order:
 
 ## 5. Update Move Types
 
-- [data/moves.asm](../blob/master/data/moves.asm)
+Edit [data/moves/moves.asm](../blob/master/data/moves/moves.asm)
 
 ```diff
 	move KARATE_CHOP,  NO_ADDITIONAL_EFFECT,        50, NORMAL,   100, 25
