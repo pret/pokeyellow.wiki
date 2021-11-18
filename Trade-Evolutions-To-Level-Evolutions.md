@@ -1,6 +1,6 @@
 This tutorial will go over how to change evolutions that happen through trading into evolutions that happen at level 36.
 
-Edit [data/evos_moves.asm](../blob/master/data/evos_moves.asm)
+Edit [data/pokemon/evos_moves.asm](../blob/master/data/pokemon/evos_moves.asm)
 
 ## Kadabra - Alakazam
 
