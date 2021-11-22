@@ -27,33 +27,33 @@ Edit [constants/item_constants.asm](../blob/master/constants/item_constants.asm)
 ```
 ## 2. Give The ITEM a Name
 
-Edit [text/item_names.asm](../blob/master/text/item_names.asm):
+Edit [text/item_names.asm](../blob/master/data/items/names.asm):
 
 ```diff
        ItemNames:
-       db "MASTER BALL@"
-       db "ULTRA BALL@"
+       li "MASTER BALL@"
+       li "ULTRA BALL@"
        ...
-       db "B4F@"
-+      db "METAL COAT@"
+       li "B4F@"
++      li "METAL COAT@"
 ```
 
 ## 3. Give the ITEM a Price
 
-Edit [data/item_prices.asm](../blob/master/data/item_prices.asm):
+Edit [data/items/prices.asm](../blob/master/data/items/prices.asm):
 
 ```diff
        ItemPrices:
-       money 0     ; MASTER_BALL
-       money 1200  ; ULTRA_BALL
+       bcd3 0     ; MASTER_BALL
+       bcd3 1200  ; ULTRA_BALL
        ...
-       money 0     ; FLOOR_B4F
-+      money 2100  ; METAL_COAT
+       bcd3 0     ; FLOOR_B4F
++      bcd3 2100  ; METAL_COAT
 ```
 
 ## 4. Give the ITEM a effect
 
-Edit [engine/item/items.asm](../blob/master/engine/item/items.asm):
+Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.asm):
 
 ```diff
        UseItem_:
@@ -84,15 +84,11 @@ Edit [engine/item/items.asm](../blob/master/engine/item/items.asm):
 
 ## 5. Lets give the ITEM the effect to use in Menu
 
-Edit [engine/menu/start_sub_menus.asm](../blob/master/engine/menu/start_sub_menus.asm):
+Edit [data/items/use_party.asm](../blob/master/data/items/use_party.asm):
 
 ```diff
-       StartMenu_Pokedex:
-	       predef ShowPokedexMenu
-	       call LoadScreenTilesFromBuffer2 ; restore saved screen
-               ...
        ; items which bring up the party menu when used
-              UsableItems_PartyMenu:
+       UsableItems_PartyMenu:
 	      db MOON_STONE
 	      db ANTIDOTE
               ...
