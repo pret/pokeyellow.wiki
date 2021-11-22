@@ -26,34 +26,34 @@ Edit [constants/item_constants.asm](../blob/master/constants/item_constants.asm)
 ```
 ## 2. Give the ITEM a Name
 
-Edit [text/item_names.asm](../blob/master/text/item_names.asm):
+Edit [text/item_names.asm](../blob/master/data/items/names.asm):
 
 ```diff
-       ItemNames:
-       db "MASTER BALL@"
-       db "ULTRA BALL@"
+       ItemNames::
+       li "MASTER BALL@"
+       li "ULTRA BALL@"
        ...
-       db "B4F@"
+       li "B4F@"
        ...
-+      db "PEARL@"
++      li "PEARL@"
 ```
 
 ## 3. Give the ITEM a Price
 
-Edit [data/item_prices.asm](../blob/master/data/item_prices.asm):
+Edit [data/items/prices.asm](../blob/master/data/items/prices.asm):
 
 ```diff
-       ItemPrices:
-       money 0     ; MASTER_BALL
-       money 1200  ; ULTRA_BALL
+       ItemPrices::
+       bcd3 0     ; MASTER_BALL
+       bcd3 1200  ; ULTRA_BALL
        ...
-       money 0     ; FLOOR_B4F
-+      money 1400  ; PEARL
+       bcd3 0     ; FLOOR_B4F
++      bcd3 1400  ; PEARL
 ```
 
 ## 4. Give the ITEM a effect
 
-Edit [engine/item/items.asm](../blob/master/engine/item/items.asm):
+Edit [engine/items/item_effects.asm](../blob/master/engine/items/item_effects.asm):
 
 ```diff
        UseItem_:
