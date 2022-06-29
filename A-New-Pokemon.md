@@ -8,7 +8,7 @@ This tutorial will go over how to add a new pokemon. As an example, we'll be add
 1. [Define a POKEMON Constant](#1-define-a-pokemon-constant)
 2. [Give the POKEMON a Name](#2-give-the-pokemon-a-name)
 3. [Give the POKEDEX a Constant](#3-give-the-pokedex-a-constant)
-4. [Give a POKEDEX Entry](#4-give-a-pokedex-entry)
+4. [Add a POKEDEX Entry](#4-give-a-pokedex-entry)
 5. [Add the POKEDEX Order](#5-add-the-pokedex-order)
 6. [Create the new File in Base stats](#6-create-the-new-file-in-base-stats)
 
@@ -28,7 +28,7 @@ Edit [constants/pokemon_constants.asm](../blob/master/constants/pokemon_constant
 ```
 ## 2. Give The POKEMON a Name
 
-Edit [text/monster_names.asm](../blob/master/text/monster_names.asm):
+Edit [data/pokemon/names.asm](../blob/master/data/pokemon/names.asm):
 
 ```diff
        MonsterNames:
@@ -60,7 +60,7 @@ Edit [constant/pokedex_constants.asm](../blob/master/constants/pokedex_constants
 
 ## 4. Add a Pokedex Entry
 
-Edit [data/pokedex_entries.asm](../blob/master/data/pokedex_entries.asm):
+Edit [data/pokemon/dex_entries.asm](../blob/master/data/pokemon/dex_entries.asm):
 
 ```diff
        PokedexEntryPointers:
@@ -100,7 +100,7 @@ Edit [data/pokedex_entries.asm](../blob/master/data/pokedex_entries.asm):
 
 ## 5. Add the POKEDEX Order
 
-Edit [data/pokedex_order.asm](../blob/master/data/pokedex_order.asm):
+Edit [data/pokemon/dex_order.asm](../blob/master/data/pokemon/dex_order.asm):
 
 ```diff
        PokedexOrder:
@@ -114,6 +114,6 @@ Edit [data/pokedex_order.asm](../blob/master/data/pokedex_order.asm):
 
 ## 6. Create the new File in Base stats
 
-+ [data/baseStats/tangrowth.asm](../blob/master/data/baseStats/tangrowth.asm):
++ [data/base_stats/tangrowth.asm](../blob/master/data/base_stats/tangrowth.asm):
 
 And that's it! You've added a new Pokemon ITEM into the game.
