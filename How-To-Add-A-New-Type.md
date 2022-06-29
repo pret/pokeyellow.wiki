@@ -60,7 +60,7 @@ Format Order:
 +       db PSYCHIC_TYPE, DARK,         NO_EFFECT
 ```
 
-## 4. Update Pokemon Type
+## 4. Update Pokemon Types
 
 Edit [data/pokemon/base_stats/gyarados.asm](../blob/master/data/pokemon/base_stats/gyarados.asm)
 
