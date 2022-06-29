@@ -25,7 +25,7 @@ db $FF, $12 ; Tenth Slot 1% Chance
 
 ## Picking A Map To Change
 
-All places where Pokemon spawn located in [data/wildPokemon](../blob/master/data/wildPokemon)
+All places where Pokemon spawn located in [data/wild/maps](../blob/master/data/wild/maps)
 
 ## Editing That File
 
