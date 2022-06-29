@@ -26,7 +26,7 @@ Edit [constants/item_constants.asm](../blob/master/constants/item_constants.asm)
 ```
 ## 2. Give the ITEM a Name
 
-Edit [text/item_names.asm](../blob/master/data/items/names.asm):
+Edit [data/items/names.asm](../blob/master/data/items/names.asm):
 
 ```diff
        ItemNames::
