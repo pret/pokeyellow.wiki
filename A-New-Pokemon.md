@@ -8,7 +8,7 @@ This tutorial will go over how to add a new pokemon. As an example, we'll be add
 1. [Define a POKEMON Constant](#1-define-a-pokemon-constant)
 2. [Give the POKEMON a Name](#2-give-the-pokemon-a-name)
 3. [Give the POKEDEX a Constant](#3-give-the-pokedex-a-constant)
-4. [Add a POKEDEX Entry](#4-give-a-pokedex-entry)
+4. [Add a POKEDEX Entry](#4-add-a-pokedex-entry)
 5. [Add the POKEDEX Order](#5-add-the-pokedex-order)
 6. [Create the new File in Base stats](#6-create-the-new-file-in-base-stats)
 
