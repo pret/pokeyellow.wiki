@@ -62,7 +62,7 @@ Format Order:
 
 ## 4. Update Pokemon Type
 
-Edit [data/pokemon/baseStats/gyarados.asm](../blob/master/data/pokemon/baseStats/gyarados.asm)
+Edit [data/pokemon/base_stats/gyarados.asm](../blob/master/data/pokemon/base_stats/gyarados.asm)
 
 ```diff
 	db DEX_GYARADOS
