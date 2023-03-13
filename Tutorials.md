@@ -13,6 +13,7 @@ There isn't much in here right now, so any help is appreciated, whether a revisi
 - [How To Add...](#how-to-add)
 - [How To Change...](#how-to-change)
 - [Aesthetic Changes](#aesthetic-changes)
+- [Miscellanea](#miscellanea)
 - [To Do](#to-do)
 
 
@@ -28,6 +29,10 @@ There isn't much in here right now, so any help is appreciated, whether a revisi
 - [Wild Pokemon Encounters](https://github.com/pret/pokeyellow/wiki/How-To-Change-Wild-Pokemon-Encounters)
 
 ## Aesthetic Changes
+
+## Miscellanea
+
+- [Non-binary gender selection](https://github.com/pret/pokeyellow/wiki/Non-binary-gender-selection-(WIP))
 
 ## To Do
 
