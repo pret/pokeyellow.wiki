@@ -33,6 +33,7 @@ There isn't much in here right now, so any help is appreciated, whether a revisi
 ## Miscellanea
 
 - [Non-binary gender selection](https://github.com/pret/pokeyellow/wiki/Non-binary-gender-selection-(WIP))
+- [Free some space in the Home BANK](https://github.com/pret/pokeyellow/wiki/Free-some-space-in-the-Home-BANK)
 
 ## To Do
 
