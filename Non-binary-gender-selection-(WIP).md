@@ -1,4 +1,4 @@
-First, I want to say that this tutorial is not mine. The [tutorial in its original binary form was originally done by Mateo, adapted by veganlies2me, and edited by DavidWhite-Vulpin, me, and mirko93s](https://github.com/pret/pokered/wiki/Adding-Gender-Selection-(original-tutorial-done-by-Mateo)).
+First, I want to say that this tutorial is not originally mine. The [tutorial in its original binary form was originally done by Mateo, adapted by veganlies2me, and edited by DavidWhite-Vulpin, me, and mirko93s](https://github.com/pret/pokered/wiki/Adding-Gender-Selection-(original-tutorial-done-by-Mateo)).
 
 # Preliminary steps
 I would strongly recommend to implement the [picture system improvement tutorial](https://github.com/pret/pokered/wiki/Improve-the-Pokemon-picture-system) and the [tutorial on how to free some space in the Home BANK](https://github.com/pret/pokeyellow/wiki/Free-some-space-in-the-Home-BANK). 
@@ -98,7 +98,7 @@ RedFishingRodTiles:   INCBIN "gfx/overworld/fishing_rod.2bpp"
 ```
 
 Alright! We included the graphics, but we need to make use of them, to add the option to not be a boy.
-We'll start by editing an unused text box to suit our needs. This is done in two steps: first open `constants/menu_constants.asm` and edit the following:
+We'll start by editing an unused text box to suit our needs. This is done in two steps (both of them are brand-new of this tutorial, so please inform me if there's any bug): first open `constants/menu_constants.asm` and edit the following:
 ```diff
 	const MON_SPRITE_POPUP                  ; $11
 -	const JP_AH_MENU_TEMPLATE               ; $12
@@ -461,45 +461,61 @@ We go to `data/text/text_2.asm` and add these lines of code:
 ```
 
 Hurray! We added the option on the intro!
-Now let's add the girl and enby sprites in the main game. Open `engine/overworld/player_animations.asm` and look for `FishingAnim:` and add these lines of code:
+Now let's add the girl and enby sprites in the main game. Open `engine/overworld/player_animations.asm` and look for `FishingAnim:` and edit these lines of code:
 ```diff
-	FishingAnim:
-		ld c, 10
-		call DelayFrames
-		ld hl, wd736
-		set 6, [hl] ; reserve the last 4 OAM entries
--		ld de, RedSprite
--		ld hl, vNPCSprites tile $00
--		lb bc, BANK(RedSprite), 12
--		call CopyVideoData
--		ld a, $4
--		ld hl, RedFishingTiles
--		call LoadAnimSpriteGfx
-+ 		ld a, [wPlayerGender] ; added gender check
-+    		and a      ; added gender check
-+    		jr z, .BoySpriteLoad
-+    		ld de, GreenSprite
-+    		ld hl, vNPCSprites
-+    		ld bc, (BANK(GreenSprite) << 8) + $0c
-+    		jr .KeepLoadingSpriteStuff
-+	.BoySpriteLoad
-+    		ld de, RedSprite
-+    		ld hl, vNPCSprites
-+    		lb bc, BANK(RedSprite), $c
-+	.KeepLoadingSpriteStuff
-+    		call CopyVideoData
-+    		ld a, [wPlayerGender] ; added gender check
-+    		and a      ; added gender check
-+    		jr z, .BoyTiles ; skip loading Green's stuff if you're Red
-+    		ld a, $4
-+    		ld hl, GreenFishingTiles
-+   		jr .ContinueRoutine ; go back to main routine after loading Green's stuff
-+	.BoyTiles ; alternately, load Red's stuff
-+   		ld a, $4
-+   		ld hl, RedFishingTiles
-+	.ContinueRoutine
-+    		call LoadAnimSpriteGfx
+FishingAnim:
+	ld c, 10
+	call DelayFrames
+	ld hl, wd736
+	set 6, [hl] ; reserve the last 4 OAM entries
+	ld hl, vNPCSprites ; ???
+-	ld de, RedSprite
+-	ld b, BANK(RedSprite)
+-	ld c, 12
+-	call CopyVideoData
+-	ld a, $4
+-	ld hl, RedFishingTiles
+-	call LoadAnimSpriteGfx
++	ld a, [wPlayerGender]	; load gender
++	and a					; check if gender=male
++	jr z, .BoySpriteLoad
++	cp a, 2		; check if enby
++	jr z, .EnbySpriteLoad
++	ld de, GreenSprite
++	ld hl, vNPCSprites
++	ld bc, (BANK(GreenSprite) << 8) + $0c
++	jr .KeepLoadingSpriteStuff
++.EnbySpriteLoad
++	ld de, YellowSprite
++	ld hl, vNPCSprites
++	ld bc, (BANK(YellowSprite) << 8) + $0c
++	jr .KeepLoadingSpriteStuff
++.BoySpriteLoad
++	ld de, RedSprite
++	ld hl, vNPCSprites
++	lb bc, BANK(RedSprite), $c
++.KeepLoadingSpriteStuff
++	call CopyVideoData
++	ld a, [wPlayerGender]	; load gender
++	and a      				; check if gender=male
++	jr z, .BoyTiles ; skip loading Green's stuff if you're Red
++	cp a, 2
++	jr z, .EnbyTiles
++	ld a, $4
++	ld hl, GreenFishingTiles
++	jr .ContinueRoutine ; go back to main routine after loading Green's stuff
++.EnbyTiles
++	ld a, $4
++	ld hl, YellowFishingTiles
++	jr .ContinueRoutine ; go back to main routine after loading Yellow's stuff
++.BoyTiles ; alternately, load Red's stuff
++	ld a, $4
++	ld hl, RedFishingTiles
++.ContinueRoutine
++	call LoadAnimSpriteGfx
+ld a, [wSpritePlayerStateData1ImageIndex]
 ```
+
 Next, we'll look for this:
 ```diff
 RedFishingTiles:
@@ -508,126 +524,179 @@ RedFishingTiles:
 	fishing_gfx RedFishingTilesSide,  2, $0a
 	fishing_gfx RedFishingRodTiles,   3, $fd
 ```
-Red has his fishing tiles defined so let's give Green some defined tiles.Add these under:
+Red has his fishing tiles defined so let's give Green and Yellow some defined tiles. Add these lines after the ones above:
 ```diff
-GreenFishingTiles:
-	fishing_gfx GreenFishingTilesFront, 2, $02
-	fishing_gfx GreenFishingTilesBack,  2, $06
-	fishing_gfx GreenFishingTilesSide,  2, $0a
-	fishing_gfx RedFishingRodTiles,   3, $fd
++GreenFishingTiles:
++	fishing_gfx GreenFishingTilesFront, 2, $02
++	fishing_gfx GreenFishingTilesBack,  2, $06
++	fishing_gfx GreenFishingTilesSide,  2, $0a
++	fishing_gfx RedFishingRodTiles,     3, $fd
++YellowFishingTiles:
++	fishing_gfx YellowFishingTilesFront, 2, $02
++	fishing_gfx YellowFishingTilesBack,  2, $06
++	fishing_gfx YellowFishingTilesSide,  2, $0a
++	fishing_gfx RedFishingRodTiles,      3, $fd
 ```
-We only added fishing tiles. Let's add walking and cycling tiles too. Open home/overworld.asm and look for LoadWalkingPlayerSpriteGraphics. Add these lines of code:
-```diff
-	LoadWalkingPlayerSpriteGraphics::
-		ld de, RedSprite
--		ld hl, vNPCSprites
--		jr LoadPlayerSpriteGraphicsCommon
-+               ld a, [wPlayerGender]
-+   		and a
-+    		jr z, .AreGuy1
-+    		ld de, GreenSprite
-+	.AreGuy1
-+    		ld hl,vNPCSprites
-+    		jr LoadPlayerSpriteGraphicsCommon
 
-	LoadSurfingPlayerSpriteGraphics::
-		ld de, SeelSprite
-		ld hl, vNPCSprites
-		jr LoadPlayerSpriteGraphicsCommon
+We only added fishing tiles. Let's add walking and cycling tiles too. Open `home/overworld.asm` and look for `LoadWalkingPlayerSpriteGraphics:`. Add these lines of code:
+```diff
+LoadWalkingPlayerSpriteGraphics::
+; new sprite copy stuff
+	xor a
+	ld [wd473], a
+	ld b, BANK(RedSprite)
+	ld de, RedSprite
+-	jr LoadPlayerSpriteGraphicsCommon
++	ld a, [wPlayerGender] ; from Vortiene
++	and a			; check if boy
++	jr z, .ContinueLoadSprites1
++	cp a, 2			; check if enby
++	jr z, .AreEnby1
++	ld de, GreenSprite
++	jr .ContinueLoadSprites1
++.AreEnby1
++	ld de, YellowSprite
++.ContinueLoadSprites1
++	ld hl, vNPCSprites
++	jr LoadPlayerSpriteGraphicsCommon
 
-	LoadBikePlayerSpriteGraphics::
-		ld de, RedBikeSprite
--		ld hl, vNPCSprites
-+	    	ld a, [wPlayerGender]
-+    		and a
-+    		jr z, .AreGuy2
-+    		ld de, GreenBikeSprite
-+	.AreGuy2
-+`    		ld hl, vNPCSprites
+[...]
+
+LoadBikePlayerSpriteGraphics::
+	ld b, BANK(RedBikeSprite)
+	ld de, RedBikeSprite
++	ld a, [wPlayerGender]
++	and a
++	jr z, .ContinueLoadSprites2
++	cp a, 2			; check if enby
++	jr z, .AreEnby2
++	ld de, GreenBikeSprite
++	jr .ContinueLoadSprites2
++.AreEnby2
++	ld de, YellowBikeSprite
++.ContinueLoadSprites2
++	ld hl, vNPCSprites
 ```
-Now, let's add her backsprite. Open engine/battle/core.asm and look for LoadPlayerBackPic so we can edit it.
+
+Now, let's add the new backsprites. Open `engine/battle/core.asm` and look for `LoadPlayerBackPic:` so we can edit it:
 ```diff
-	LoadPlayerBackPic:
-		ld a, [wBattleType]
-		dec a ; is it the old man tutorial?
--		ld de, RedPicBack
--		jr nz, .next
--		ld de, OldManPicBack
--	.next
--               ld a, BANK(RedPicBack)
--               ASSERT BANK(RedPicBack) == BANK(OldManPickBack)
-+		ld de, OldManPicBack   ; Load the old man back sprite preemptively
-+               ld a, BANK(RedPicBack) ; Default Red back sprite will be used as a means to load in the Old Man back sprite
-+    		jr z, .next
-+    		ld a, [wPlayerGender]
-+    		and a
-+    		jr z, .RedBack
-+    		ld de, GreenPicBack
-+               ld a, BANK(GreenPicBack) ; Load female back sprite
-+    		jr .next
-+	.RedBack
-+    		ld de, RedPicBack ; Load default Red back sprite
-+               ld a, BANK(RedPicBack)
-+	.next
-+               ASSERT BANK(GreenPicBack) == BANK(OldManPicBack) ; These two ASSERTs make sure to cover
-+               ASSERT BANK(RedPicBack) == BANK(OldManPicBack)   ; both sprite cases
+LoadPlayerBackPic:
+	ld a, [wBattleType]
+	ld de, OldManPicBack
+	cp BATTLE_TYPE_OLD_MAN ; is it the old man tutorial?
+	jr z, .next
+	ld de, ProfOakPicBack
+	cp BATTLE_TYPE_PIKACHU ; is it the pikachu battle at the beginning of the game?
+	jr z, .next
+-	ld de, RedPicBack
+-.next
+-	ld a, BANK(RedPicBack)
+-	ASSERT BANK(RedPicBack) == BANK(OldManPicBack)
+-	ASSERT BANK(RedPicBack) == BANK(ProfOakPicBack)
++	ld a, [wPlayerGender]
++	and a
++	jr z, .RedBack
++	cp a, 2			; check if enby
++	jr z, .YellowBack
++	ld de, GreenPicBack
++	jr .next
++.YellowBack
++	ld de, YellowPicBack
++	jr .next
++.RedBack
++	ld de, RedPicBack
++.next
++	ld a, BANK(RedPicBack)
++	ASSERT BANK(RedPicBack) == BANK(OldManPicBack)
++	ASSERT BANK(GreenPicBack) == BANK(OldManPicBack)
++	ASSERT BANK(YellowPicBack) == BANK(OldManPicBack)
++	ASSERT BANK(RedPicBack) == BANK(ProfOakPicBack)
 ```
-Next, Hall of Fame! Open engine/movie/hall_of_fame.asm and go to HoFLoadPlayerPics so we can change some stuff:
+
+Second-to-last, Hall of Fame! Open `engine/movie/hall_of_fame.asm` and go to `HoFLoadPlayerPics:` so we can change some stuff (**N.B.: this is the only part I didn't test myself**, because I couldn't think of any quick and obvious way of making the debug ROM have a given player gender, and I currently don't feel like playing the game 3 times -even with hacked Mewtwos in and at higher speed- to see it this works well ^^"):
 ```diff
-	HoFLoadPlayerPics:
--		ld de, RedPicFront
--		ld a, BANK(RedPicFront)
--		call UncompressSpriteFromDE
--		ld hl, sSpriteBuffer1
--		ld de, sSpriteBuffer0
--		ld bc, $310
--		call CopyData
--		ld de, vFrontPic
--		call InterlaceMergeSpriteBuffers
--		ld de, RedPicBack
--		ld a, BANK(RedPicBack)
--		call UncompressSpriteFromDE
-+   		ld a, [wPlayerGender] ; New gender check
-+    		and a      ; New gender check
-+    		jr nz, .GirlStuff1
-+    		ld de, RedPicFront
-+    		ld a, BANK(RedPicFront)
-+    		jr .Routine ; skip the girl stuff and go to main routine
-+	.GirlStuff1
-+    		ld de, GreenPicFront
-+    		ld a, BANK(GreenPicFront)
-+	.Routine ; resume original routine
-+    		call UncompressSpriteFromDE
-+   		ld hl, sSpriteBuffer1
-+    		ld de, sSpriteBuffer0
-+    		ld bc, $310
-+   		call CopyData
-+    		ld de, vFrontPic
-+    		call InterlaceMergeSpriteBuffers
-+    		ld a, [wPlayerGender] ; new gender check
-+    		and a      ; new gender check
-+    		jr nz, .GirlStuff2
-+    		ld de, RedPicBack
-+    		ld a, BANK(RedPicBack)
-+    		jr .routine2 ; skip the girl stuff and continue original routine if guy
-+	.GirlStuff2
-+    		ld de, GreenPicBack
-+    		ld a, BANK(GreenPicBack)
-+	.routine2 ; original routine
-+    		call UncompressSpriteFromDE
+HoFLoadPlayerPics:
+-	ld de, RedPicFront
+-	ld a, BANK(RedPicFront)
+-	call UncompressSpriteFromDE
+-	ld a, $0 				; not in pokered
+-	call SwitchSRAMBankAndLatchClockData	; not in pokered
+-	ld hl, sSpriteBuffer1
+-	ld de, sSpriteBuffer0
+-	ld bc, $310
+-	call CopyData
+-	call PrepareRTCDataAndDisableSRAM 	; not in pokered
+-	ld de, vFrontPic
+-	call InterlaceMergeSpriteBuffers
+-	ld de, RedPicBack
+-	ld a, BANK(RedPicBack)
+-	call UncompressSpriteFromDE
++	ld a, [wPlayerGender] 	; load gender
++	and a      				; check if male
++	jr z, .BoyStuff1
++	cp a, 2					; check if enby
++	jr z, .EnbyStuff1
++	ld de, GreenPicFront
++	ld a, BANK(GreenPicFront)
++	jr .Routine ; skip the enby and boy stuff and go to main routine1
++.EnbyStuff1
++	ld de, YellowPicFront
++	ld a, BANK(YellowPicFront)
++	jr .Routine ; skip the boy stuff and go to main routine1
++.BoyStuff1
++	ld de, RedPicFront
++	ld a, BANK(RedPicFront)
++.Routine ; resume original routine
++	call UncompressSpriteFromDE
++	ld hl, sSpriteBuffer1
++	ld de, sSpriteBuffer0
++	ld bc, $310
++	call CopyData
++	ld de, vFrontPic
++	call InterlaceMergeSpriteBuffers
++	ld a, [wPlayerGender]	; load gender
++	and a					; check if male
++	jr z, .BoyStuff2
++	cp a, 2					; check if enby
++	jr z, .EnbyStuff2
++	ld de, GreenPicBack
++	ld a, BANK(GreenPicBack)
++	jr .Routine2 ; skip the enby and boy stuff and go to the main routine2
++.EnbyStuff2
++	ld de, YellowPicBack
++	ld a, BANK(YellowPicBack)
++	jr .Routine2 ; skip the boy stuff and go to the main routine2
++.BoyStuff2
++	ld de, RedPicBack
++	ld a, BANK(RedPicBack)
++.Routine2 ; original routine
++	call UncompressSpriteFromDE ; end of new gender stuff
+	predef ScaleSpriteByTwo
 ```
-The last thing we're gonna do is make sure that her sprite shows up on the Trainer Card. Open engine/menus/start_sub_menus.asm and go find DrawTrainerInfo so we can finish this.
+
+The last thing we're gonna do is make sure that the new sprite shows up on the Trainer Card. 
+Open `engine/menus/start_sub_menus.asm` and go find `DrawTrainerInfo:` so we can finish this.
 ```diff
-	DrawTrainerInfo:
-		ld de, RedPicFront
-		lb bc, BANK(RedPicFront), $01
--		predef DisplayPicCenteredOrUpperRight
-+		ld a, [wPlayerGender]
-+    		and a
-+   		jr z, .AreBoy
-+    		ld de, GreenPicFront
-+    		lb bc, BANK(GreenPicFront), $01
-+	.AreBoy
-+    		predef DisplayPicCenteredOrUpperRight
+DrawTrainerInfo:
+	ld de, RedPicFront
+	lb bc, BANK(RedPicFront), $01
+-	predef DisplayPicCenteredOrUpperRight
++	ld a, [wPlayerGender]
++	and a
++	jr z, .ContinueWithLoading
++	cp a, 2
++	jr z, .AreEnby
++	ld de, GreenPicFront
++	lb bc, BANK(GreenPicFront), $01
++	jr .ContinueWithLoading
++.AreEnby
++	ld de, YellowPicFront
++	lb bc, BANK(YellowPicFront), $01
++.ContinueWithLoading
++	predef DisplayPicCenteredOrUpperRight
+	call DisableLCD
 ```
-And there we have it. Another gender in Pokemon Red. Huge thanks to Mateo for writing the tutorial.
+
+And there we have it!
+Non-binary gender selection in Pokémon Yellow! :D 
+A huge thanks to everyone who contributed to this before me, and please lemme know if there's any problem, I welcome any beta tester :)
