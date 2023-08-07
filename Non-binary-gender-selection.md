@@ -613,7 +613,8 @@ LoadPlayerBackPic:
 +	ASSERT BANK(RedPicBack) == BANK(ProfOakPicBack)
 ```
 
-Second-to-last, Hall of Fame! Open `engine/movie/hall_of_fame.asm` and go to `HoFLoadPlayerPics:` so we can change some stuff (**N.B.: this is the only part I didn't test myself**, because I couldn't think of any quick and obvious way of making the debug ROM have a given player gender, and I currently don't feel like playing the game 3 times -even with hacked Mewtwos in and at higher speed- to see it this works well ^^"):
+Second-to-last, Hall of Fame! Open `engine/movie/hall_of_fame.asm` and go to `HoFLoadPlayerPics:` so we can change some stuff.
+Nota bene: there are three lines, the ones commented as `these are needed only in Yellow`, that are needed (only) in Yellow to avoid funny glitches.
 ```diff
 HoFLoadPlayerPics:
 -	ld de, RedPicFront
@@ -648,10 +649,13 @@ HoFLoadPlayerPics:
 +	ld a, BANK(RedPicFront)
 +.Routine ; resume original routine
 +	call UncompressSpriteFromDE
++	ld a, $0				; these are needed only in Yellow
++	call SwitchSRAMBankAndLatchClockData	; these are needed only in Yellow
 +	ld hl, sSpriteBuffer1
 +	ld de, sSpriteBuffer0
 +	ld bc, $310
 +	call CopyData
++	call PrepareRTCDataAndDisableSRAM	; these are needed only in Yellow
 +	ld de, vFrontPic
 +	call InterlaceMergeSpriteBuffers
 +	ld a, [wPlayerGender]	; load gender
