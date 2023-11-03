@@ -10,7 +10,6 @@ There isn't much in here right now, so any help is appreciated, whether a revisi
 
 ## Contents
 
-- [Bugs & Glitches](#bugs-and-glitches)
 - [How To Add...](#how-to-add)
 - [How To Change...](#how-to-change)
 - [Aesthetic Changes](#aesthetic-changes)
@@ -19,8 +18,8 @@ There isn't much in here right now, so any help is appreciated, whether a revisi
 
 
 ## Bugs & Glitches
-- [Fixes for Bugs and Glitches](https://github.com/pret/pokered/wiki/Bugs-and-Glitches)
-- [Design Flaws](https://github.com/pret/pokered/wiki/Design-Flaws)
+- [Fixes for Bugs and Glitches](https://github.com/pret/pokered/wiki/%5BARCHIVED%5D-Bugs-and-Glitches)
+- [Design Flaws](https://github.com/pret/pokered/wiki/%5BARCHIVED%5D-Design-Flaws)
 - [Pokémon Red/Blue Tutorials](https://github.com/pret/pokered/wiki/Tutorials)
 
 ## How To Add...
