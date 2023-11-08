@@ -33,6 +33,8 @@ There isn't much in here right now, so any help is appreciated, whether a revisi
 - [Trade Evolutions to Level Evolutions](https://github.com/pret/pokeyellow/wiki/Trade-Evolutions-to-Level-Evolutions)
 - [Wild Pokemon Encounters](https://github.com/pret/pokeyellow/wiki/How-To-Change-Wild-Pokemon-Encounters)
 - [Pikachu's cries](https://github.com/pret/pokeyellow/wiki/Change-Pikachu's-cries)
+- [Enabling Pikachu Surfing Minigame (without Pokemon Stadium)](https://github.com/pret/pokeyellow/wiki/Enable-Surfing-Pikachu-Minigame-(without-Pokemon-Stadium))
+
 ## Aesthetic Changes
 
 ## Miscellanea
