@@ -10,7 +10,7 @@ Go to: data/pokemon/base_stats/pikachu.asm
 +	     SUBSTITUTE,   FLASH,        SURF,
 ```
 
-WAY TWO: Disable the check for if pikachu knows surf or not. Code by SatoMew:
+WAY TWO: Disable the check for if pikachu knows surf or not. This way any pikachu caught in your game will be able to do the surfing minigame, but a pikachu traded in from another person's game will not. Code by SatoMew:
 
 Go to: /scripts/SummerBeachHouse.asm and copy-paste this in to the relevant spot: 
 
