@@ -25,11 +25,11 @@ Then open `engine/battle/animations.asm` and comment out / delete the following 
 -SlotMachineTiles2End:
 ```
 
-Finally, create a whole new file `engine/battle/just_slot_machine_stuff.asm` and inside of it write just the following:
+Finally, create a whole new file `engine/battle/just_slot_machine_stuff.asm` and inside of it write just the following (note the difference from the above in the double colon):
 ```diff
-+SlotMachineTiles2:
++SlotMachineTiles2::
 +	INCBIN "gfx/slots/slots_2.2bpp"
-+SlotMachineTiles2End:
++SlotMachineTiles2End::
 ```
 
 Done :)
