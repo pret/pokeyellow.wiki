@@ -7,7 +7,7 @@ This is a 2-step simple procedure:
 SECTION "rst0", ROM0[$0000]
 -	rst $38
 +_Bankswitch::
-+    jp Bankswitch
++	jp Bankswitch
 ```
 
 2) open `macros/farcall.asm` and modify the following:
